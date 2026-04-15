@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sodda Web3 Ilova</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Sodda DApp (HTML/CSS/JS)</h1>
+      <p class="muted">
+        Hamyonni ulang, kontrakt ma’lumotini o‘qing va tranzaksiya yuboring.
+      </p>
+
+      <!-- Wallet -->
+      <section class="card">
+        <h2>Hamyonni ulash</h2>
+
+        <div class="row">
+          <label for="walletType">Hamyon turi:</label>
+          <select id="walletType">
+            <option value="metamask">MetaMask</option>
+            <option value="walletconnect">WalletConnect</option>
+            <option value="coinbase">Coinbase Wallet</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label for="networkType">Tarmoq:</label>
+          <select id="networkType">
+            <option value="localhost">Localhost 8545</option>
+            <option value="sepolia">Sepolia Test tarmog‘i</option>
+          </select>
+        </div>
+
+        <button id="connectWalletBtn">Hamyonni ulash</button>
+
+        <p id="accountInfo" class="mono muted">
+          Hamyon ulanmagan
+        </p>
+      </section>
+
+      <!-- Read -->
+      <section class="card">
+        <h2>Kontraktni o‘qish</h2>
+
+        <button id="readValueBtn">getValue() ni o‘qish</button>
+
+        <p class="mono">
+          Joriy qiymat: <span id="currentValue">-</span>
+        </p>
+      </section>
+
+      <!-- Write -->
+      <section class="card">
+        <h2>Kontraktga yozish</h2>
+
+        <form id="writeForm">
+          <label for="newValueInput">Yangi qiymat</label>
+          <input id="newValueInput" type="number" min="0" required />
+
+          <button type="submit">setValue() yuborish</button>
+        </form>
+      </section>
+
+      <!-- Status -->
+      <section class="card">
+        <h2>Tranzaksiya holati</h2>
+
+        <p id="txStatus" class="status status-idle">
+          kutilmoqda
+        </p>
+
+        <p id="txDetails" class="mono muted">
+          Hozircha tranzaksiya mavjud emas.
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
